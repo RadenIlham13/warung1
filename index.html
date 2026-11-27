@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Nasi Teh Atikah | Warung Nasi Rumahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#244b38;--green2:#356b4d;--orange:#df7845;--cream:#fff9ef;--paper:#f4ead9;--ink:#26352b;--muted:#758176}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:auto;overflow:hidden}
+header{position:sticky;top:0;z-index:20;background:rgba(255,249,239,.96);backdrop-filter:blur(12px);border-bottom:1px solid #eadfce}
+.nav{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;gap:20px}
+.brand{font-family:'Playfair Display',serif;font-size:25px;font-weight:800;color:var(--green)}
+.brand span{color:var(--orange)}
+nav{display:flex;gap:25px;font-size:13px;font-weight:700;color:#526257}
+nav a:hover{color:var(--orange)}
+.nav-cta{background:var(--green);color:white;padding:11px 18px;border-radius:8px;font-size:12px;font-weight:800}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:66px 7%;background:var(--paper)}
+.eyebrow{display:inline-block;background:#e5d7bd;color:var(--green);padding:8px 13px;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:1.5px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.05;color:var(--green);margin:18px 0}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p{max-width:490px;color:#5d6a5e;line-height:1.8;font-size:15px}
+.hero-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 21px;border-radius:7px;font-size:13px;font-weight:800;border:0}
+.btn-primary{background:var(--green);color:white}
+.btn-outline{border:1.5px solid var(--green);color:var(--green)}
+.hero-photo{height:420px;border-radius:48% 48% 12px 12px;overflow:hidden;position:relative;box-shadow:18px 18px 0 #d9c8aa}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.photo-label{position:absolute;bottom:18px;left:18px;background:var(--cream);padding:12px 17px;border-radius:5px;color:var(--green);font-weight:800;font-size:12px}
+.strip{background:var(--green);color:#fff8e9;text-align:center;padding:15px;font-weight:800;letter-spacing:2px;font-size:12px}
+.section{padding:72px 6%}
+.section-head{text-align:center;margin:0 auto 34px;max-width:620px}
+.section-head small{color:var(--orange);font-weight:800;letter-spacing:2px}
+.section-head h2{font-size:clamp(30px,4vw,43px);color:var(--green);margin:10px 0}
+.section-head p{color:var(--muted);line-height:1.7;font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about img{width:100%;height:340px;object-fit:cover;border-radius:10px}
+.about h2{font-size:38px;color:var(--green);margin:12px 0}
+.about p{color:#647064;line-height:1.85;font-size:14px;margin:12px 0}
+.features{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.feature{background:#f0e6d5;color:var(--green);padding:10px 13px;border-radius:5px;font-size:12px;font-weight:800}
+.menu-section{background:#f7f0e5}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:28px}
+.filter{border:1px solid #c9d0c7;background:transparent;color:var(--green);padding:9px 17px;border-radius:30px;font-size:12px;font-weight:800}
+.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px #4c39200d;display:flex;flex-direction:column}
+.card img{width:100%;height:190px;object-fit:cover;background:#eee6db}
+.card-body{padding:17px;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.card h3{font-size:19px;color:var(--green)}
+.price{color:var(--orange);font-weight:800;font-size:14px;white-space:nowrap}
+.card p{font-size:12px;line-height:1.6;color:var(--muted);margin:9px 0 16px;flex:1}
+.add{border:0;background:var(--green);color:white;padding:11px;border-radius:6px;font-size:12px;font-weight:800}
+.add:hover{background:var(--orange)}
+.cart{margin:35px auto 0;max-width:760px;background:white;border:1px solid #e8dece;border-radius:10px;padding:22px}
+.cart h3{font-size:23px;color:var(--green);margin-bottom:14px}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee6db;font-size:13px}
+.qty button{border:0;background:#e9efe9;color:var(--green);width:25px;height:25px;border-radius:5px;font-weight:800;margin:0 5px}
+.cart-total{display:flex;justify-content:space-between;font-size:17px;font-weight:800;color:var(--green);padding:17px 0}
+.checkout{width:100%;background:var(--orange);color:white;border:0;border-radius:6px;padding:14px;font-weight:800}
+.shopee-btn{display:block;width:100%;margin-top:10px;background:#ee4d2d;color:white;text-align:center;border-radius:6px;padding:14px;font-size:13px;font-weight:800}
+.shopee-btn:hover{background:#d94325}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
+.promo{background:var(--green);color:#fff8e9;padding:54px 7%;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.promo h2{font-size:34px;margin-bottom:8px}
+.promo p{font-size:13px;color:#d9e4d8;line-height:1.7}
+.promo .btn{background:var(--orange);color:white;white-space:nowrap}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-grid img{width:100%;height:190px;object-fit:cover;border-radius:8px;background:#eee6db}
+.contact{background:#f2e8d8}
+.contact-box{max-width:780px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;background:white;padding:30px;border-radius:10px}
+.contact h2{font-size:32px;color:var(--green);margin:8px 0 14px}
+.contact p{font-size:13px;color:var(--muted);line-height:1.8}
+form input,form textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ded7ca;border-radius:6px;font:inherit;font-size:13px;background:#fffdf9}
+form textarea{height:90px;resize:vertical}
+footer{background:#193728;color:#e8eee6;text-align:center;padding:22px;font-size:11px;letter-spacing:.5px}
+@media(max-width:760px){
+ .nav{padding:13px 18px;flex-wrap:wrap}.brand{font-size:22px}nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:11px}.nav-cta{font-size:11px}
+ .hero{grid-template-columns:1fr;padding:42px 7%;gap:30px}.hero-photo{height:300px;max-width:430px;width:100%;margin:auto}
+ .section{padding:52px 6%}.about{grid-template-columns:1fr;gap:25px}.about img{height:260px}
+ .menu-grid{grid-template-columns:repeat(2,1fr);gap:12px}.card img{height:140px}.card-body{padding:12px}.card h3{font-size:16px}.price{font-size:12px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid img{height:140px}
+ .promo{display:block;text-align:center}.promo .btn{margin-top:20px}
+ .contact-box{grid-template-columns:1fr;padding:22px}
+}
+@media(max-width:420px){.menu-grid{grid-template-columns:1fr}.card{display:grid;grid-template-columns:115px 1fr}.card img{height:100%;min-height:155px}.card-body{padding:12px}.card h3{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="brand" href="#home">WARUNG NASI <span>TEH ATIKAH.</span></a>
+  <nav><a href="#home">BERANDA</a><a href="#tentang">TENTANG</a><a href="#menu">MENU</a><a href="#galeri">GALERI</a><a href="#kontak">KONTAK</a></nav>
+  <a class="nav-cta" href="#menu">PESAN SEKARANG</a>
+  <a href=“ https://id.shp.ee/4dPyP7rv 
+warung nasi teh atikah-" target="_blank">
+Beli di Shopee
+</a>
+ </div>
+</header>
+<main class="wrap">
+<section class="hero" id="home">
+ <div>
+  <span class="eyebrow">WARUNG NASI • MASAKAN RUMAHAN</span>
+  <h1>Rasa rumahan,<br><em>harga bersahabat.</em></h1>
+  <p>Dari nasi hangat, lauk pilihan, sampai sambal favorit. Warung Nasi Teh Atikah menyajikan masakan khas warteg yang sederhana, nikmat, dan bikin ingin kembali.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#menu">LIHAT MENU</a><a class="btn btn-outline" href="#tentang">KENALAN DENGAN KAMI</a></div>
+ </div>
+ <div class="hero-photo">
+  <img src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/ayam_penyet.jpg" alt="Hidangan nasi dan lauk rumahan" loading="lazy">
+  <div class="photo-label">🍚 Masakan fresh setiap hari</div>
+ </div>
+</section>
+<div class="strip">ENAK • HEMAT • MENGENYANGKAN • SELALU HANGAT</div>
+<section class="section about" id="tentang">
+ <img src="https://radarmukomuko.disway.id/upload/7d44b3df9866b86c542555f6258e61f2.jpg" alt="Aneka makanan rumahan" loading="lazy">
+ <div><span class="eyebrow">CERITA DAPUR RASA</span><h2>Seperti makan di rumah sendiri.</h2>
+  <p>Warung Nasi Teh Atikah adalah konsep warung nasi rumahan yang menyediakan aneka pilihan lauk dan sayur dengan cita rasa khas Indonesia. Kami ingin menghadirkan makanan sehari-hari yang lezat, mengenyangkan, dan tetap ramah di kantong.</p>
+  <p>Setiap menu disiapkan dengan bahan pilihan dan dimasak setiap hari agar pelanggan bisa menikmati hidangan yang segar.</p>
+  <div class="features"><span class="feature">✓ Masak Setiap Hari</span><span class="feature">✓ Harga Terjangkau</span><span class="feature">✓ Banyak Pilihan Lauk</span></div>
+ </div>
+</section>
+<section class="section menu-section" id="menu">
+ <div class="section-head"><small>MENU PILIHAN</small><h2>Makan enak nggak harus mahal.</h2><p>Pilih lauk dan sayur favoritmu. Klik tombol tambah untuk memasukkannya ke keranjang.</p></div>
+ <div class="filters">
+  <button class="filter active" data-cat="semua">Semua Menu</button><button class="filter" data-cat="lauk">Lauk</button><button class="filter" data-cat="sayur">Sayur</button><button class="filter" data-cat="paket">Paket Hemat</button><button class="filter" data-cat="minuman">Minuman</button>
+ </div>
+ <div class="menu-grid" id="menuGrid"></div>
+ <div class="cart">
+  <h3>🧺 Keranjang Pesanan</h3><div id="cartItems"><div class="empty">Keranjang masih kosong. Yuk pilih menu favoritmu!</div></div>
+  <div class="cart-total"><span>Total pembayaran</span><span id="total">Rp 0</span></div>
+  <button class="checkout" id="checkout">PESAN VIA WHATSAPP</button>
+   <a class="shopee-btn" href="https://id.shp.ee/4dPyP7rv" target="_blank" rel="noopener noreferrer">🛍️ BELI VIA SHOPEE</a>
+ </div>
+</section>
+<section class="promo">
+ <div><h2>Lapar? Kami siap menyajikan!</h2><p>Nikmati pilihan lauk rumahan untuk makan siang atau makan malam bersama keluarga.</p></div>
+ <a class="btn" href="#menu">PILIH MENU →</a>
+</section>
+<section class="section" id="galeri">
+ <div class="section-head"><small>DARI DAPUR KAMI</small><h2>Galeri makanan</h2><p>Inspirasi menu rumahan yang siap menemani waktu makanmu.</p></div>
+ <div class="gallery-grid">
+   <img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/2e3c4983-38fe-4cde-9a68-34a79e8ac156_Go-Biz_20250630_113314.jpeg?auto=format" alt="Ayam goreng dengan sambal" loading="lazy">
+   <img src="https://images.motherandbeyond.id/unsafe/0x0/smart/media/assetmb/body_4f5158ffa84f4edf9be31811209ff623.jpeg" alt="Telur balado" loading="lazy">
+   <img src="https://asset.kompas.com/crops/O2n2N_STsvlM1TvYcR4UqqSif84%3D/0x0%3A1000x667/1200x900/data/photo/2023/05/06/6455e9487be78.jpg" alt="Tempe orek" loading="lazy">
+   <img src="https://selarasriau.com/assets/berita/original/90399656405-cah_kangkung.jpg" alt="Tumis kangkung" loading="lazy">
+  </div>
+</section>
+<section class="section contact" id="kontak">
+ <div class="contact-box">
+  <div><span class="eyebrow">HUBUNGI KAMI</span><h2>Mampir atau pesan dari rumah.</h2><p>📍 Alamat: Jl. Raya Parung, Warung Nasi No. B4, Pertokoan Ceria, depan BCA Parung, Kabupaten Bogor, Jawa Barat<br>🕒 Jam buka: 08.00–21.00 WIB<br>📱 WhatsApp: 0812-8814-2038<br>📷 Instagram: @warungnasitehatikah</p></div>
+  <form id="contactForm"><input id="nama" placeholder="Nama kamu" required><input id="hp" placeholder="Nomor WhatsApp (opsional)"><textarea id="pesan" placeholder="Tulis pesan atau pertanyaan..." required></textarea><button class="btn btn-primary" type="submit">KIRIM PESAN</button></form>
+ </div>
+</section>
+<footer>© 2026 WARUNG NASI TEH ATIKAH — Masakan Rumahan • Dibuat dengan ❤️</footer>
+</main>
+<script>
+const WA_NUMBER = "6281288142038"; // Ganti dengan nomor WhatsApp warung
+const products = [
+ {id:1,name:"Ayam Goreng",price:12000,cat:"lauk",desc:"Ayam berbumbu gurih, digoreng hingga keemasan.",img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/2e3c4983-38fe-4cde-9a68-34a79e8ac156_Go-Biz_20250630_113314.jpeg?auto=format"},
+ {id:2,name:"Telur Balado",price:7000,cat:"lauk",desc:"Telur rebus dengan sambal balado khas rumahan.",img:"https://images.motherandbeyond.id/unsafe/0x0/smart/media/assetmb/body_4f5158ffa84f4edf9be31811209ff623.jpeg"},
+ {id:3,name:"Ikan Goreng",price:13000,cat:"lauk",desc:"Ikan goreng renyah, cocok dengan sambal.",img:"https://cdn.yummy.co.id/content-images/images/20230108/XRD2Vr8sjg1Xn5erEyetvr7NiliYPzso-31363733313631353633d41d8cd98f00b204e9800998ecf8427e.jpg?x-oss-process=image%2Fresize%2Cw_600%2Ch_600%2Cm_fill%2Cimage%2Fformat%2Cwebp"},
+ {id:4,name:"Tempe Orek",price:5000,cat:"lauk",desc:"Tempe manis gurih dengan bumbu sederhana.",img:"https://asset.kompas.com/crops/O2n2N_STsvlM1TvYcR4UqqSif84%3D/0x0%3A1000x667/1200x900/data/photo/2023/05/06/6455e9487be78.jpg"},
+ {id:5,name:"Sayur Asem",price:6000,cat:"sayur",desc:"Kuah segar dengan aneka sayuran.",img:"https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/sayur_asam.jpg"},
+ {id:6,name:"Tumis Kangkung",price:6000,cat:"sayur",desc:"Kangkung ditumis bawang putih dan cabai.",img:"https://1001resepnusantara.com/_next/image?q=75&url=https%3A%2F%2Fstorage.1001resepnusantara.com%2Fimages%2Frecipe%2FGtTG8on9TSe2mZhC6HZV23iRQT269JBNPoGiG4N1.webp&w=3840"},
+ {id:7,name:"Paket Nasi Ayam",price:18000,cat:"paket",desc:"Nasi, ayam goreng, sayur, sambal, dan lalapan.",img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/a11bf4d8-b323-46c3-8506-f284f030ee9f_Go-Biz_20250422_193240.jpeg"},
+ {id:8,name:"Paket Nasi Telur",price:13000,cat:"paket",desc:"Nasi, telur balado, tumis sayur, dan sambal.",img:"https://img.foodspot.co.id/restaurant/lamakbana/pkt-nasi-telur-balado.jpg"},
+ {id:9,name:"Es Teh Manis",price:4000,cat:"minuman",desc:"Teh manis dingin, segar untuk teman makan.",img:"https://static.wixstatic.com/media/05f3d8_e1aeed1f46cc43008546e836a3af98c7~mv2.jpg/v1/fill/w_640%2Ch_640%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/05f3d8_e1aeed1f46cc43008546e836a3af98c7~mv2.jpg"}
+];
+let cart = {};
+const rupiah = n => "Rp " + n.toLocaleString("id-ID");
+function renderMenu(category="semua"){
+ const list = category==="semua" ? products : products.filter(p=>p.cat===category);
+ document.getElementById("menuGrid").innerHTML = list.map(p=>`
+  <article class="card"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="card-body">
+   <div class="card-top"><h3>${p.name}</h3><span class="price">${rupiah(p.price)}</span></div>
+   <p>${p.desc}</p><button class="add" onclick="addToCart(${p.id})">+ TAMBAH KE KERANJANG</button>
+  </div></article>`).join("");
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function changeQty(id,delta){cart[id]+=delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart);
+ const box=document.getElementById("cartItems");
+ if(!entries.length){box.innerHTML='<div class="empty">Keranjang masih kosong. Yuk pilih menu favoritmu!</div>';document.getElementById("total").textContent=rupiah(0);return 0}
+ let total=0;
+ box.innerHTML=entries.map(([id,qty])=>{const p=products.find(x=>x.id==id),sub=p.price*qty;total+=sub;return `
+ <div class="cart-row"><span>${p.name} — ${rupiah(sub)}</span><span class="qty"><button onclick="changeQty(${id},-1)">−</button>${qty}<button onclick="changeQty(${id},1)">+</button></span></div>`}).join("");
+ document.getElementById("total").textContent=rupiah(total);return total;
+}
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderMenu(btn.dataset.cat);
+}));
+document.getElementById("checkout").addEventListener("click",()=>{
+ const total=renderCart();if(!total){alert("Keranjang masih kosong. Silakan pilih menu terlebih dahulu.");return}
+ const lines=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id==id);return `- ${p.name} x${q}: ${rupiah(p.price*q)}`});
+ const msg=`Halo Warung Nasi Teh Atikah, saya ingin memesan:\n${lines.join("\n")}\nTotal: ${rupiah(total)}\n\nNama:\nAlamat:`;
+ window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+document.getElementById("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();const n=document.getElementById("nama").value.trim(),p=document.getElementById("pesan").value.trim();
+ const hp=document.getElementById("hp").value.trim();
+ const msg=`Halo Warung Nasi Teh Atikah, nama saya ${n}.${hp?" Nomor WhatsApp saya "+hp+".":""}\n${p}`;
+ window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+renderMenu();renderCart();
+</script>
+</body>
+</html>
